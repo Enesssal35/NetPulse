@@ -1,0 +1,138 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:NetPulse.Controls"
+             x:Class="NetPulse.Views.MobileMainView"
+             Background="#111113">
+
+  <UserControl.Styles>
+    <Style Selector="Button.action">
+      <Setter Property="Background" Value="#F4F4F5" />
+      <Setter Property="Foreground" Value="#111113" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="24,14" />
+      <Setter Property="FontSize" Value="15.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.stop">
+      <Setter Property="Background" Value="#27272A" />
+      <Setter Property="Foreground" Value="#F4F4F5" />
+      <Setter Property="BorderBrush" Value="#3F3F46" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="24,14" />
+      <Setter Property="FontSize" Value="15.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.subtle">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#A1A1AA" />
+      <Setter Property="Padding" Value="8,4" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer>
+    <StackPanel Margin="20,54,20,32" Spacing="16">
+
+      <!-- Üst Başlık -->
+      <StackPanel Spacing="2">
+        <TextBlock Text="NetPulse" FontSize="22" FontWeight="SemiBold" Foreground="#F4F4F5" />
+        <TextBlock x:Name="ConnectionMetaText" Text="Sunucu tespit ediliyor..." FontSize="12.5" Foreground="#71717A" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <Border Height="1" Background="#27272A" />
+
+      <!-- Kadran -->
+      <controls:SpeedGauge x:Name="Gauge"
+                           Height="250"
+                           HorizontalAlignment="Stretch" />
+
+      <ProgressBar x:Name="PhaseProgressBar"
+                   Minimum="0" Maximum="1" Value="0"
+                   Height="3" CornerRadius="1.5"
+                   Background="#27272A" Foreground="#3B82F6" />
+
+      <TextBlock x:Name="StatusMessageText"
+                 Text="Başlatmak için aşağıdaki düğmeye dokunun."
+                 FontSize="12.5"
+                 Foreground="#71717A"
+                 TextAlignment="Center"
+                 TextWrapping="Wrap" />
+
+      <!-- Ana Düğme -->
+      <Button x:Name="StartStopButton"
+              Classes="action"
+              Content="Testi Başlat"
+              HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Center"
+              Click="OnStartStopClick" />
+
+      <!-- Metrikler (2x2 sade grid) -->
+      <Border BorderBrush="#27272A" BorderThickness="0,1,0,1" Padding="0,14">
+        <Grid RowDefinitions="Auto,1,Auto" ColumnDefinitions="*,1,*">
+          <StackPanel Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" Spacing="2" Margin="0,0,0,12">
+            <TextBlock Text="PING" FontSize="10.5" FontWeight="SemiBold" Foreground="#71717A" HorizontalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center">
+              <TextBlock x:Name="PingValueText" Text="—" FontSize="24" FontWeight="SemiBold" Foreground="#F4F4F5" />
+              <TextBlock Text="ms" FontSize="12" Foreground="#71717A" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+            </StackPanel>
+          </StackPanel>
+
+          <Border Grid.Row="0" Grid.Column="1" Width="1" Background="#27272A" Margin="0,2,0,10" />
+
+          <StackPanel Grid.Row="0" Grid.Column="2" HorizontalAlignment="Center" Spacing="2" Margin="0,0,0,12">
+            <TextBlock Text="JITTER" FontSize="10.5" FontWeight="SemiBold" Foreground="#71717A" HorizontalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center">
+              <TextBlock x:Name="JitterValueText" Text="—" FontSize="24" FontWeight="SemiBold" Foreground="#F4F4F5" />
+              <TextBlock Text="ms" FontSize="12" Foreground="#71717A" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+            </StackPanel>
+          </StackPanel>
+
+          <Border Grid.Row="1" Grid.ColumnSpan="3" Height="1" Background="#27272A" />
+
+          <StackPanel Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" Spacing="2" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
+              <Border Width="6" Height="6" CornerRadius="3" Background="#3B82F6" VerticalAlignment="Center" />
+              <TextBlock Text="DOWNLOAD" FontSize="10.5" FontWeight="SemiBold" Foreground="#A1A1AA" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center">
+              <TextBlock x:Name="DownloadValueText" Text="—" FontSize="24" FontWeight="SemiBold" Foreground="#F4F4F5" />
+              <TextBlock Text="Mbps" FontSize="12" Foreground="#71717A" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+            </StackPanel>
+          </StackPanel>
+
+          <Border Grid.Row="2" Grid.Column="1" Width="1" Background="#27272A" Margin="0,12,0,2" />
+
+          <StackPanel Grid.Row="2" Grid.Column="2" HorizontalAlignment="Center" Spacing="2" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
+              <Border Width="6" Height="6" CornerRadius="3" Background="#22C55E" VerticalAlignment="Center" />
+              <TextBlock Text="UPLOAD" FontSize="10.5" FontWeight="SemiBold" Foreground="#A1A1AA" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center">
+              <TextBlock x:Name="UploadValueText" Text="—" FontSize="24" FontWeight="SemiBold" Foreground="#F4F4F5" />
+              <TextBlock Text="Mbps" FontSize="12" Foreground="#71717A" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Canlı Grafik -->
+      <StackPanel Spacing="6">
+        <TextBlock Text="Hız Eğrisi" FontSize="11.5" FontWeight="SemiBold" Foreground="#71717A" />
+        <Border Background="#18181B" CornerRadius="10" Padding="10,6" BorderBrush="#27272A" BorderThickness="1" Height="120">
+          <controls:LiveChart x:Name="Chart" />
+        </Border>
+      </StackPanel>
+
+      <!-- Geçmiş -->
+      <StackPanel Spacing="6">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Text="Son Ölçümler" FontSize="11.5" FontWeight="SemiBold" Foreground="#71717A" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Classes="subtle" Content="Temizle" Click="OnClearHistoryClick" />
+        </Grid>
+        <StackPanel x:Name="HistoryPanel" />
+      </StackPanel>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

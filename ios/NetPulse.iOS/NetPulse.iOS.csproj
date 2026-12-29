@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <SupportedOSPlatformVersion>13.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NetPulse</RootNamespace>
+    <AssemblyName>NetPulse.iOS</AssemblyName>
+    <ApplicationId>com.netpulse.speedtest</ApplicationId>
+    <ApplicationTitle>NetPulse</ApplicationTitle>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <DefineConstants>$(DefineConstants);IOS</DefineConstants>
+    <CodesignKey></CodesignKey>
+    <CodesignRequireProvisioningProfile>false</CodesignRequireProvisioningProfile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.7" />
+    <PackageReference Include="Avalonia.iOS" Version="11.2.7" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.7" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaXaml Include="..\..\App.axaml" Link="App.axaml" />
+    <Compile Include="..\..\App.axaml.cs" Link="App.axaml.cs" />
+    <Compile Include="..\..\Models\SpeedTestModels.cs" Link="Models\SpeedTestModels.cs" />
+    <Compile Include="..\..\Services\SpeedTestService.cs" Link="Services\SpeedTestService.cs" />
+    <Compile Include="..\..\Services\HistoryService.cs" Link="Services\HistoryService.cs" />
+    <Compile Include="..\..\Controls\SpeedGauge.cs" Link="Controls\SpeedGauge.cs" />
+    <Compile Include="..\..\Controls\LiveChart.cs" Link="Controls\LiveChart.cs" />
+    <AvaloniaXaml Include="..\..\Views\MobileMainView.axaml" Link="Views\MobileMainView.axaml" />
+    <Compile Include="..\..\Views\MobileMainView.axaml.cs" Link="Views\MobileMainView.axaml.cs" />
+  </ItemGroup>
+</Project>
