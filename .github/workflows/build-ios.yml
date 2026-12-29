@@ -1,0 +1,46 @@
+name: Build NetPulse iOS (.ipa)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install iOS workload
+        run: sudo dotnet workload install ios
+
+      - name: Publish unsigned iOS app
+        run: |
+          dotnet publish ios/NetPulse.iOS/NetPulse.iOS.csproj \
+            -f net10.0-ios \
+            -c Release \
+            -r ios-arm64 \
+            -p:EnableCodeSigning=false \
+            -p:ArchiveOnBuild=false \
+            -o publish-ios
+
+      - name: Package NetPulse.ipa
+        run: |
+          mkdir -p Payload
+          APP_PATH=$(find publish-ios -maxdepth 2 -name "*.app" | head -n 1)
+          echo "Found app bundle: $APP_PATH"
+          cp -R "$APP_PATH" Payload/
+          zip -r NetPulse.ipa Payload
+
+      - name: Upload NetPulse.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetPulse-iOS-IPA
+          path: NetPulse.ipa
+          retention-days: 30
